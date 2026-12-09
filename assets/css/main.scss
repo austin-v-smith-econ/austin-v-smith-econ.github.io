@@ -7,3 +7,16 @@ search: false
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+// Sidebar links (e.g. the email address): size the mobile dropdown to fit them,
+// and let them wrap in the narrow desktop sidebar instead of being clipped
+.author__urls {
+  width: max-content;
+  max-width: calc(100vw - 2em);
+}
+
+@media (min-width: 1024px) {
+  .author__urls { width: auto; max-width: none; }
+  .author__urls li { white-space: normal; }
+  .author__urls a  { overflow-wrap: anywhere; }
+}
